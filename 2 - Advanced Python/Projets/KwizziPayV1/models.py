@@ -68,6 +68,18 @@ class Compte():
         logger.info(f"Retrait de {montant} sur le compte de {self.nom} efectue avec succes. Solde: {self._solde} XAF.")
 
         return self._solde
+
+    def vers_dict(self):
+        """Convertit une instance de Compte en dictionnaire pour pouvoir la stocker et retourne le dictionnaire"""
+        compte_dict = {}
+        compte_dict["nom"] = self._nom
+        compte_dict["solde"] = self._solde
+
+        return compte_dict
+
+    def depuis_dict(self):
+        """Convertit un dictionnaire lu du JSON en une instance de compte et """
+
     
 
 class Transaction():
