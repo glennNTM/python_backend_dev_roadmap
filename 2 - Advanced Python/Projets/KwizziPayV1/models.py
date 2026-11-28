@@ -8,8 +8,14 @@ class Compte():
 
     def __init__(self, nom: str, solde: int = 0):
         self._nom = nom
-
+        if type(solde) == bool:
+            logger.warning(f"La valeur {solde} est invalide. Le compte {self.nom} n'a ete initialise. ")
+            raise MontantInvalideError("La valeur entree comme solde initial est invalide. Entrer un nombre entier positif")
+        elif not isinstance(solde, int):
+            logger.warning(f"La valeur {solde} est invalide. Le compte {self.nom} n'a ete initialise. ")
+            raise MontantInvalideError("La valeur entree comme solde initial est invalide. Entrer un nombre entier positif")
         if solde < 0:
+            logger.warning(f"Le compte {self.nom} a ete initialise avec un solde invalide de {solde}. ")
             raise MontantInvalideError("Le solde initial doit etre positif.")
         self._solde = solde
 
@@ -31,10 +37,13 @@ class Compte():
     @staticmethod
     def est_montant_valide(montant: int):
         if type(montant) == bool:
+            logger.warning(f"Le type du montant n'est pas valide. {montant} est de type {type(montant)} ")
             raise MontantInvalideError("Le type du montant n'est pas valide. Le montant doit etre un entier positif.")
         elif not isinstance(montant, int):
+            logger.warning(f"Le type du montant n'est pas valide. {montant} est de type {type(montant)} ")
             raise MontantInvalideError("Le type du montant n'est pas valide. Le montant doit etre un entier positif.")
         elif montant <= 0:
+            logger.warning(f"La valeur du montant n'est pas valide. Montant: {montant} ")
             raise MontantInvalideError("Le type du montant n'est pas valide. Le montant doit etre un entier positif.")
             
         
@@ -52,6 +61,7 @@ class Compte():
         self.est_montant_valide(montant)
 
         if montant > self._solde:
+            logger.warning(f"Retrait refuse car le solde est insufisant. Compte: {self.nom}. Solde: {self._solde}. Montant de l'operation: {montant} ")
             raise SoldeInsuffisantError("L'operation ne peut pas etre effectuer. Le solde est inferieur au montant a retirer.")
         
         self._solde -= montant
