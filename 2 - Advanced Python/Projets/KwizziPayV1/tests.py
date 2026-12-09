@@ -1,4 +1,4 @@
-from models import Compte
+from models import Compte, Transaction
 from config import setup_logging
 
 setup_logging()
@@ -12,4 +12,7 @@ a = Compte.depuis_dict({"nom": "Glenn", "solde": 100000})
 b = a.vers_dict()
 print(a, b)
 
-fail = Compte.depuis_dict({"solde": 50000})
+
+t = Transaction("Glenn", "depot", 5000000)
+
+print(t)

@@ -1,3 +1,7 @@
+from dataclasses import dataclass, field
+from datetime import datetime
+
+
 from exceptions import MontantInvalideError, SoldeInsuffisantError, KeyInexistanteError
 
 import logging
@@ -47,8 +51,6 @@ class Compte():
             raise MontantInvalideError("Le type du montant n'est pas valide. Le montant doit etre un entier positif.")
             
         
-        
-
     def deposer(self, montant):
         self.est_montant_valide(montant)
 
@@ -72,6 +74,7 @@ class Compte():
     def vers_dict(self):
         """Convertit une instance de Compte en dictionnaire pour pouvoir la stocker et retourne le dictionnaire"""
         compte_dict = {}
+
         compte_dict["nom"] = self._nom
         compte_dict["solde"] = self._solde
 
@@ -80,8 +83,8 @@ class Compte():
     @classmethod
     def depuis_dict(cls, donnees: dict):
         """Convertit un dictionnaire lu du JSON en une instance de compte et """
-        if not "solde" in donnees or "nom" not in donnees :
-            raise KeyInexistanteError("La cle entree est absente dans le dictionnaire.")
+        if not all(cle in donnees for cle in ("nom", "solde")):
+            raise KeyInexistanteError("Une cle entree est absente dans le dictionnaire.")
         
         nom = donnees["nom"]
         solde = donnees["solde"]
@@ -90,8 +93,48 @@ class Compte():
 
         return new_compte
 
+
+@dataclass(frozen=True)
 class Transaction():
-    pass
+    nom_compte: str
+    type_operation: str
+    montant: int
+    date: datetime = field(default=datetime.now().isoformat())
+
+    def __post_init__(self):
+        Compte.est_montant_valide(montant=self.montant)
+        if not self.type_operation in ("depot", "retrait"):
+            raise MontantInvalideError("Le type du montant entre est invalide. Entrer un montant valide.")
+    
+    def vers_dict(self):
+        """Convertit une instance de Transaction en dictionnaire pour pouvoir la stocker et retourne le dictionnaire"""
+
+        trans_dict = {}
+
+        trans_dict["nom"] = self.nom_compte
+        trans_dict["type"] = self.type_operation
+        trans_dict["montant"] = self.montant
+        trans_dict["date"] = self.date.isoformat()
+
+        return trans_dict
+
+    @classmethod
+    def depuis_dict(cls, donnees: dict):
+        if not all(cle in donnees for cle in ("nom", "type", "montant", "date")):
+            raise KeyInexistanteError("Une cle entree est absente dans le dictionnaire.")
+
+        nom = donnees["nom"]
+        type_de_transaction = donnees["type"]
+        montant = donnees["montant"]
+        date = datetime.fromisoformat(donnees["date"])
+        
+
+        new_transaction = cls(nom, type_de_transaction, montant, date)
+
+        return new_transaction
+
+
+
 
 class Portefeuille():
     pass
