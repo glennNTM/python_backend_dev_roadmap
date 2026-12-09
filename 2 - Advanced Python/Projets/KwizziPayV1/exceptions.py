@@ -17,3 +17,6 @@ class MontantInvalideError(KwiziPayError):
 
 class OperationInvalideError(KwiziPayError):
        """"Operation est invalide. Elle ne peut pas etre effectuer"""
+
+class KeyInexistanteError(KwiziPayError):
+      """Cle inextante dans ce dictionnaire"""

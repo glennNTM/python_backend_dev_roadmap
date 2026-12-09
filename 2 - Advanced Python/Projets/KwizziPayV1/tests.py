@@ -6,8 +6,10 @@ setup_logging()
 
 c = Compte("Baba", 1000)
 
-a = c.vers_dict()
-a["solde"] = 5000
+print(c)
 
+a = Compte.depuis_dict({"nom": "Glenn", "solde": 100000})
+b = a.vers_dict()
+print(a, b)
 
-print(a, c.solde )
+fail = Compte.depuis_dict({"solde": 50000})

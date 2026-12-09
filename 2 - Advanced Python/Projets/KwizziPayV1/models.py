@@ -1,4 +1,4 @@
-from exceptions import MontantInvalideError, SoldeInsuffisantError
+from exceptions import MontantInvalideError, SoldeInsuffisantError, KeyInexistanteError
 
 import logging
 
@@ -77,10 +77,18 @@ class Compte():
 
         return compte_dict
 
-    def depuis_dict(self):
+    @classmethod
+    def depuis_dict(cls, donnees: dict):
         """Convertit un dictionnaire lu du JSON en une instance de compte et """
+        if not "solde" in donnees or "nom" not in donnees :
+            raise KeyInexistanteError("La cle entree est absente dans le dictionnaire.")
+        
+        nom = donnees["nom"]
+        solde = donnees["solde"]
 
-    
+        new_compte = cls(nom, solde)
+
+        return new_compte
 
 class Transaction():
     pass
