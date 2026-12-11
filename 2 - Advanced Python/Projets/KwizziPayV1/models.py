@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 
-from exceptions import MontantInvalideError, SoldeInsuffisantError, KeyInexistanteError
+from exceptions import MontantInvalideError, SoldeInsuffisantError, KeyInexistanteError, OperationInvalideError
 
 import logging
 
@@ -99,12 +99,12 @@ class Transaction():
     nom_compte: str
     type_operation: str
     montant: int
-    date: datetime = field(default=datetime.now().isoformat())
+    date: datetime = field(default_factory=datetime.now)
 
     def __post_init__(self):
         Compte.est_montant_valide(montant=self.montant)
         if not self.type_operation in ("depot", "retrait"):
-            raise MontantInvalideError("Le type du montant entre est invalide. Entrer un montant valide.")
+            raise OperationInvalideError("Operation invalide. Veuillez choisir une operation valide.")
     
     def vers_dict(self):
         """Convertit une instance de Transaction en dictionnaire pour pouvoir la stocker et retourne le dictionnaire"""
