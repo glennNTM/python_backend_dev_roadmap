@@ -1,10 +1,9 @@
 from dataclasses import dataclass, field
 from datetime import datetime
-
-
-from exceptions import MontantInvalideError, SoldeInsuffisantError, KeyInexistanteError, OperationInvalideError
-
 import logging
+
+from exceptions import MontantInvalideError, SoldeInsuffisantError, KeyInexistanteError, OperationInvalideError, CompteDejaExistantError, CompteInexistantError
+
 
 logger = logging.getLogger(__name__)  
 
@@ -134,8 +133,23 @@ class Transaction():
         return new_transaction
 
 
-
-
 class Portefeuille():
-    pass
+    def __init__(self):
+        self.comptes = {}
+        self.transactions = [{}]
 
+    def creer_compte(self, nom: str, solde_initial: int) -> Compte:
+            if nom in self.comptes[nom]:
+                logger.warning(f"Le compte {nom} existe deja. Il n'a pas ete recree.")
+                raise CompteDejaExistantError(f"Le compte {nom} existe deja.")
+
+            nouveau_compte = Compte(nom=nom, solde=solde_initial)
+            self.comptes[nom] = nouveau_compte
+            logger.info(f"Le compte {nom} a ete cree avec succes.")
+
+            return nouveau_compte
+
+    def obtenir_compte(self, nom: str):
+        if not nom in self.comptes:
+            raise  CompteInexistantError("Ce compte n'existe pas.")
+        return self.comptes[nom]

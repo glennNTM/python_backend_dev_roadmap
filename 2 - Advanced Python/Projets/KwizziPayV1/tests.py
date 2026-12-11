@@ -1,10 +1,11 @@
-from models import Compte, Transaction
+from models import Compte, Transaction, Portefeuille
 from config import setup_logging
 
 setup_logging()
 
 
-t = Transaction("Glenn", "depot", 5000000)
+g = Compte("Glenn")
+print(g)
 
-print(t)
-t.montant = 100
+h = Compte("Glenn", 5000)
+print(h)
